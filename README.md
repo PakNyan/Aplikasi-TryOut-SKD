@@ -1,9 +1,19 @@
 # Simulasi CAT — SKD CASN / CPNS 2026
 
+[![Download APK](https://img.shields.io/badge/Download-APK%20Android-2E7D32?style=for-the-badge&logo=android&logoColor=white)](https://github.com/USERNAME/NAMA-REPO/releases/latest)
+
+> **Unduh Aplikasi:** [Download APK Terbaru di sini](https://github.com/USERNAME/NAMA-REPO/releases/latest) *(ganti `USERNAME/NAMA-REPO` sesuai URL repositori GitHub Anda setelah mengunggah file APK ke menu **Releases**).*
+
 Aplikasi latihan dan simulasi **Computer Assisted Test (CAT)** untuk persiapan **Seleksi Kompetensi Dasar (SKD) CASN/CPNS 2026** di Android, dibangun menggunakan Kotlin dan Jetpack Compose dengan desain Material Design 3.
+
+Aplikasi ini juga **dilengkapi asisten AI (Tutor AI SKD)** yang siap membantu Anda memahami materi, menjelaskan pembahasan soal secara langkah demi langkah, memberikan trik pengerjaan cepat, serta menganalisis hasil tryout untuk menentukan prioritas belajar.
 
 ## Fitur Utama
 
+- **Asisten Belajar AI (Tutor AI SKD)**
+  - Tanya langsung ke AI untuk mendapatkan penjelasan mendalam per soal, alasan mengapa opsi pengecoh salah, serta trik cepat CAT BKN.
+  - Analisis otomatis hasil tryout oleh AI untuk memetakan subtopik terlemah dan menyusun rencana belajar.
+  - Konsultasi materi TWK, TIU, dan TKP kapan saja melalui ruang obrolan interaktif.
 - **Tryout SKD Resmi (110 Soal · 100 Menit)**
   - Komposisi proporsional sesuai standar CAT BKN: **30 TWK**, **35 TIU**, dan **45 TKP**.
   - Evaluasi kelulusan otomatis berdasarkan ambang batas (*passing grade*) resmi: **TWK ≥ 65**, **TIU ≥ 80**, **TKP ≥ 166**, dan **Total ≥ 311 / 550**.
@@ -21,15 +31,13 @@ Aplikasi latihan dan simulasi **Computer Assisted Test (CAT)** untuk persiapan *
   - Dilengkapi analisis penguasaan per subtopik untuk memetakan prioritas latihan.
 - **Pembahasan & Panduan Strategi**
   - Tersedia pembahasan lengkap untuk setiap nomor soal beserta panduan strategi pengerjaan dan manajemen waktu untuk TWK, TIU, dan TKP.
-- **Tutor AI SKD**
-  - Konsultasi materi belajar, pembahasan langkah demi langkah per soal, dan analisis evaluasi hasil tryout secara interaktif.
 
 ## Teknologi yang Digunakan
 
 - **Bahasa & UI:** Kotlin, Jetpack Compose, Material Design 3 (Mode Terang & Mode Malam)
 - **Arsitektur:** MVVM dengan StateFlow, Navigation Compose, dan Coroutines
 - **Penyimpanan Lokal:** Room Database (sesi & jawaban ujian) dan Jetpack DataStore (preferensi tema)
-- **AI & Backend:** Firebase AI Logic (Gemini) & Firebase App Check
+- **AI & Keamanan:** Firebase AI Logic (Gemini) & Firebase App Check
 - **Pengujian:** JUnit4, Kotlin Coroutines Test, dan Robolectric
 
 ## Menjalankan Proyek
