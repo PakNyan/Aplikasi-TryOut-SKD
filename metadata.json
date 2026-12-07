@@ -1,0 +1,6 @@
+{
+  "name": "Simulasi CAT",
+  "description": "Aplikasi simulasi dan latihan soal SKD CASN/CPNS 2026 bergaya CAT BKN modern dengan 1.100 soal, auto-save di perangkat, mode malam/terang, timer mundur, serta analisis skor per subtopik.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

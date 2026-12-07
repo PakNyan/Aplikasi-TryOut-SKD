@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Simulasi CAT</string>
+    <string name="app_subtitle">SKD CASN / CPNS 2026</string>
+    <string name="cd_toggle_theme">Ubah mode tampilan terang atau malam</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_history">Riwayat dan analisis tryout</string>
+    <string name="cd_strategy">Strategi mengerjakan soal</string>
+    <string name="cd_question_grid">Buka daftar nomor soal</string>
+    <string name="cd_prev_question">Soal sebelumnya</string>
+    <string name="cd_next_question">Soal berikutnya</string>
+    <string name="cd_flag_question">Tandai ragu-ragu</string>
+    <string name="action_start_tryout">Mulai Tryout Resmi</string>
+    <string name="action_resume">Lanjutkan</string>
+    <string name="action_finish">Selesai</string>
+    <string name="action_prev">Seb.</string>
+    <string name="action_next">Lanjut</string>
+    <string name="action_flag">Ragu</string>
+    <string name="action_question_list">Soal</string>
+    <string name="label_auto_saved">Tersimpan otomatis</string>
+    <string name="cd_ai_tutor">Buka Tutor AI SKD</string>
+    <string name="title_ai_tutor">Tutor AI SKD</string>
+    <string name="action_ask_ai_question">Tanya Tutor AI</string>
+    <string name="action_ai_analysis">Minta Analisis AI</string>
+</resources>
