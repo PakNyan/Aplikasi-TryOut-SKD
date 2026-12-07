@@ -1,6 +1,6 @@
 # Simulasi CAT — SKD CASN / CPNS 2026
 
-[![Download APK](https://img.shields.io/badge/Download-APK%20Android-2E7D32?style=for-the-badge&logo=android&logoColor=white)]
+[![Download APK](https://img.shields.io/badge/Download-APK%20Android-2E7D32?style=for-the-badge&logo=android&logoColor=white)](https://github.com/PakNyan/Aplikasi-TryOut-SKD/releases/latest)
 
 > **Unduh Aplikasi:** [Download APK Terbaru di sini](https://github.com/PakNyan/Aplikasi-TryOut-SKD/releases/latest) 
 
