@@ -3,10 +3,15 @@ package com.example
 import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
+import com.example.data.local.PetaJadwalModuleData
 import com.example.data.local.QuestionBankLoader
+import com.example.data.local.TiuModuleData
+import com.example.data.local.TkpModuleData
+import com.example.data.local.TwkModuleData
 import com.example.data.local.db.AppDatabase
 import com.example.data.repository.ExamRepository
 import com.example.model.SectionType
+import com.example.model.StudyBlock
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -129,4 +134,36 @@ class ExampleRobolectricTest {
       val result = repository.finishSession(sectionId, remainingSeconds = 542)!!
       assertEquals(542, result.durationUsedSeconds)
     }
+
+  @Test
+  fun `modul belajar sections have valid practice shortcuts and unique checklist ids`() = runTest {
+    val bank = repository.getQuestionBank()
+    val allSections =
+      PetaJadwalModuleData.petaSections +
+        TwkModuleData.sections +
+        TiuModuleData.sections +
+        TkpModuleData.sections +
+        PetaJadwalModuleData.jadwalSections
+
+    assertEquals(5, PetaJadwalModuleData.petaSections.size)
+    assertEquals(6, TwkModuleData.sections.size)
+    assertEquals(6, TiuModuleData.sections.size)
+    assertEquals(6, TkpModuleData.sections.size)
+    assertEquals(5, PetaJadwalModuleData.jadwalSections.size)
+
+    allSections.mapNotNull { it.practiceShortcut }.forEach { shortcut ->
+      val sub = shortcut.subtopic
+      if (sub != null) {
+        val count = bank.questions.count { it.section == shortcut.section && it.subtopic == sub }
+        assertTrue("Expected questions for ${shortcut.section} / $sub", count > 0)
+      }
+    }
+
+    val checklistIds =
+      allSections.flatMap { sec ->
+        sec.blocks.filterIsInstance<StudyBlock.Checklist>().flatMap { it.items }.map { it.id }
+      }
+    assertEquals(18, checklistIds.size)
+    assertEquals(checklistIds.size, checklistIds.toSet().size)
+  }
 }

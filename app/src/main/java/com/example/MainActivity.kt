@@ -27,6 +27,7 @@ import com.example.ui.screens.CatExamScreen
 import com.example.ui.screens.HistoryScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.MateriScreen
+import com.example.ui.screens.ModulBelajarScreen
 import com.example.ui.screens.ResultAnalysisScreen
 import com.example.ui.screens.ReviewScreen
 import com.example.ui.screens.StrategyScreen
@@ -37,6 +38,7 @@ import com.example.ui.viewmodel.MainViewModel
 import com.example.ui.viewmodel.ResultViewModel
 
 private const val ROUTE_HOME = "home"
+private const val ROUTE_MODUL = "modul"
 private const val ROUTE_MATERI = "materi"
 private const val ROUTE_EXAM = "exam/{sessionId}"
 private const val ROUTE_RESULT = "result/{sessionId}"
@@ -81,7 +83,7 @@ fun SimulasiCatApp() {
   val backStackEntry by navController.currentBackStackEntryAsState()
   val currentRoute = backStackEntry?.destination?.route
   val hasDarkTopBar =
-    currentRoute in setOf(ROUTE_HOME, ROUTE_MATERI, ROUTE_HISTORY, ROUTE_AI_TUTOR)
+    currentRoute in setOf(ROUTE_HOME, ROUTE_MODUL, ROUTE_MATERI, ROUTE_HISTORY, ROUTE_AI_TUTOR)
 
   val navigateToTab: (MainNavTab) -> Unit = { tab ->
     navController.navigate(tab.route) {
@@ -125,6 +127,25 @@ fun SimulasiCatApp() {
           onOpenHistory = { navigateToTab(MainNavTab.RIWAYAT) },
           onOpenStrategy = { navController.navigate(ROUTE_STRATEGY) },
           onOpenAiTutor = { navigateToTab(MainNavTab.TUTOR_AI) },
+          onNavigateTab = navigateToTab,
+        )
+      }
+
+      composable(ROUTE_MODUL) {
+        ModulBelajarScreen(
+          themeMode = homeState.themeMode,
+          checkedItemIds = homeState.checkedModuleItems,
+          onToggleTheme = mainViewModel::toggleDarkLightMode,
+          onToggleChecklist = mainViewModel::toggleModuleChecklistItem,
+          onStartSubtopicPractice = { section, subtopic ->
+            mainViewModel.startSubtopicDrill(section, subtopic, 15, isUntimed = true) { sessionId ->
+              navController.navigate("exam/$sessionId")
+            }
+          },
+          onOpenAiTutorWithTopic = { prompt ->
+            navigateToTab(MainNavTab.TUTOR_AI)
+            aiTutorViewModel.sendTutorMessage(prompt)
+          },
           onNavigateTab = navigateToTab,
         )
       }

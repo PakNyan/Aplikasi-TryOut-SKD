@@ -14,10 +14,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Assessment
 import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.rounded.Assessment
 import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Shield
@@ -59,6 +61,13 @@ enum class MainNavTab(
     selectedIcon = Icons.Rounded.Home,
     unselectedIcon = Icons.Outlined.Home,
     testTag = "bottom_nav_beranda",
+  ),
+  MODUL(
+    route = "modul",
+    label = "Modul",
+    selectedIcon = Icons.Rounded.AutoStories,
+    unselectedIcon = Icons.Outlined.AutoStories,
+    testTag = "bottom_nav_modul",
   ),
   MATERI(
     route = "materi",

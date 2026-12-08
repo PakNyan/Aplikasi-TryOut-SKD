@@ -25,6 +25,7 @@ data class HomeUiState(
   val completedSessions: List<ExamSessionEntity> = emptyList(),
   val overallSubtopicAnalyses: List<SubtopicAnalysis> = emptyList(),
   val themeMode: ThemeMode = ThemeMode.LIGHT,
+  val checkedModuleItems: Set<String> = emptySet(),
 )
 
 class MainViewModel(
@@ -41,14 +42,24 @@ class MainViewModel(
       initialValue = ThemeMode.LIGHT,
     )
 
+  private val checkedModuleItemsFlow: StateFlow<Set<String>> =
+    preferencesRepository.checkedModuleItemsFlow.stateIn(
+      scope = viewModelScope,
+      started = SharingStarted.WhileSubscribed(5000),
+      initialValue = emptySet(),
+    )
+
   val homeUiState: StateFlow<HomeUiState> =
     combine(
-      questionBankFlow,
-      examRepository.observeActiveSessions(),
-      examRepository.observeCompletedSessions(),
+      combine(
+        questionBankFlow,
+        examRepository.observeActiveSessions(),
+        examRepository.observeCompletedSessions(),
+      ) { bank, active, completed -> Triple(bank, active, completed) },
       examRepository.observeAllCompletedAnswers(),
       themeMode,
-    ) { bank, active, completed, completedAnswers, currentTheme ->
+      checkedModuleItemsFlow,
+    ) { (bank, active, completed), completedAnswers, currentTheme, checkedItems ->
       val subtopics =
         if (bank != null) {
           SectionType.entries.associateWith { bank.subtopicsFor(it) }
@@ -69,6 +80,7 @@ class MainViewModel(
         completedSessions = completed,
         overallSubtopicAnalyses = aggregate,
         themeMode = currentTheme,
+        checkedModuleItems = checkedItems,
       )
     }.stateIn(
       scope = viewModelScope,
@@ -89,6 +101,10 @@ class MainViewModel(
       val next = if (themeMode.value == ThemeMode.DARK) ThemeMode.LIGHT else ThemeMode.DARK
       preferencesRepository.setThemeMode(next)
     }
+  }
+
+  fun toggleModuleChecklistItem(itemId: String) {
+    viewModelScope.launch { preferencesRepository.toggleModuleChecklistItem(itemId) }
   }
 
   fun startOfficialTryout(isUntimed: Boolean = false, onCreated: (Long) -> Unit) {
